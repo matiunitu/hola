@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora Digital</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #222;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #173b6c;
+        }
+
+        h2 {
+            color: #173b6c;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0d4f82;
+        }
+
+        .resultados {
+            margin-top: 20px;
+        }
+
+        .resultado {
+            background: #f1f5f9;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .resultado strong {
+            color: #173b6c;
+        }
+
+        .error {
+            background: #ffe0e0;
+            color: #a00000;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .exito {
+            background: #e0f7e9;
+            color: #126b35;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .alu-botones {
+            display: flex;
+            gap: 10px;
+        }
+
+        .alu-botones button {
+            flex: 1;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Calculadora de Conversiones y Arquitectura Digital</h1>
+
+
+    <!-- ============================================= -->
+    <!-- CONVERSOR -->
+    <!-- ============================================= -->
+
+    <div class="tarjeta">
+
+        <h2>Conversión Multibase</h2>
+
+        <form method="POST">
+
+            <label>Número:</label>
+
+            <input
+                type="text"
+                name="numero"
+                placeholder="Ejemplo: 1010"
+                required
+            >
+
+
+            <label>Base del número:</label>
+
+            <select name="base">
+
+                <option value="2">Binario - Base 2</option>
+
+                <option value="8">Octal - Base 8</option>
+
+                <option value="10" selected>Decimal - Base 10</option>
+
+                <option value="16">Hexadecimal - Base 16</option>
+
+            </select>
+
+
+            <label>Tamaño de palabra:</label>
+
+            <select name="bits">
+
+                <option value="8">8 bits - Byte</option>
+
+                <option value="16">16 bits - Word</option>
+
+                <option value="32">32 bits - DWord</option>
+
+                <option value="64">64 bits - QWord</option>
+
+            </select>
+
+
+            <button type="submit">
+                Convertir
+            </button>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if resultados %}
+
+                <div class="resultados">
+
+                    <h2>Panel de Registros</h2>
+
+                    <div class="resultado">
+                        <strong>Binario:</strong>
+                        {{ resultados.binario }}
+                    </div>
+
+                    <div class="resultado">
+                        <strong>Octal:</strong>
+                        {{ resultados.octal }}
+                    </div>
+
+                    <div class="resultado">
+                        <strong>Decimal:</strong>
+                        {{ resultados.decimal }}
+                    </div>
+
+                    <div class="resultado">
+                        <strong>Hexadecimal:</strong>
+                        {{ resultados.hexadecimal }}
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+
+    <!-- ============================================= -->
+    <!-- ALU -->
+    <!-- ============================================= -->
+
+    <div class="tarjeta">
+
+        <h2>ALU - Operaciones Lógicas</h2>
+
+        <form method="POST">
+
+            <label>Operando A:</label>
+
+            <input
+                type="text"
+                name="alu_a"
+                placeholder="Ejemplo: 1010"
+            >
+
+
+            <label>Operando B:</label>
+
+            <input
+                type="text"
+                name="alu_b"
+                placeholder="Ejemplo: 1100"
+            >
+
+
+            <label>Operación:</label>
+
+            <select name="operacion">
+
+                <option value="AND">AND</option>
+
+                <option value="OR">OR</option>
+
+                <option value="XOR">XOR</option>
+
+            </select>
+
+
+            <button type="submit">
+                Ejecutar ALU
+            </button>
+
+
+            {% if alu_error %}
+
+                <div class="error">
+                    {{ alu_error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if alu_resultado %}
+
+                <div class="exito">
+
+                    Resultado:
+
+                    <strong>
+                        {{ alu_resultado }}
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
